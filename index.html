@@ -268,6 +268,15 @@
     .foot-bottom{flex-direction:column;align-items:flex-start;gap:14px;}
   }
 </style>
+<script>
+  // Motion is on unless the visitor asked for less of it. If motion.js never arrives, show the plain page.
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('anim');
+    setTimeout(function(){ if(!window.__motion) document.documentElement.classList.remove('anim'); }, 3000);
+  }
+</script>
+<link rel="stylesheet" href="assets/motion.css">
+<script src="assets/motion.js" defer></script>
 </head>
 <body>
 
@@ -350,7 +359,7 @@
           <div class="seal"><b>16</b><small>oz jar</small></div>
         </div>
         <div class="product-copy">
-          <span class="over">Single Varietal · Raw &amp; Unfiltered</span>
+          <span class="over">Single-Origin · Raw &amp; Unfiltered</span>
           <h3 style="margin-top:14px;">Wildflower Honey</h3>
           <p class="note">Bright and floral, with a soft meadow finish — gathered from whatever's blooming across the hillside that week.</p>
           <div class="tasting">
