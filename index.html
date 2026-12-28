@@ -445,10 +445,13 @@
       <span class="over">Join the Hive</span>
       <h2 style="margin-top:14px;">A note when the <span class="script">new harvest</span> is in.</h2>
       <p>Seasonal harvests, simple honey recipes, and the occasional jar giveaway. No more than once a month.</p>
-      <form onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('button').textContent='Welcome in ✦';">
-        <input type="email" placeholder="you@email.com" required>
+      <form id="signup" action="https://formsubmit.co/rockinghamcountyhoney@gmail.com" method="POST">
+        <input type="email" name="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email" required>
+        <input type="hidden" name="_subject" value="New honey newsletter signup">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <button class="btn" type="submit">Subscribe</button>
       </form>
+      <p id="signup-note" role="status" style="margin:18px 0 0;"></p>
     </div>
   </section>
 
@@ -488,5 +491,22 @@
     </div>
   </footer>
 
+<script>
+  // Newsletter: FormSubmit emails each signup to the Gmail address in the form's action.
+  // Only thank people once it confirms; otherwise keep their address in the box and say so.
+  (function(){
+    var form=document.getElementById('signup'), note=document.getElementById('signup-note'), btn=form.querySelector('button');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(btn.disabled) return;
+      btn.disabled=true; btn.textContent='Sending'; note.textContent='';
+      fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)})
+        .then(function(r){ return r.json().then(function(j){ if(!r.ok||String(j.success)!=='true') throw 0; }); })
+        .then(function(){ form.reset(); btn.textContent='Welcome in \u2726'; })
+        .catch(function(){ btn.disabled=false; btn.textContent='Subscribe';
+          note.textContent="That didn't go through. Please try again, or email rockinghamcountyhoney@gmail.com and we'll add you."; });
+    });
+  })();
+</script>
 </body>
 </html>
